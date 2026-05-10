@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aether — AI Conversations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-mark">Æ</span>
+          <span class="logo-text">Aether</span>
+        </div>
+        <p class="tagline">AI · Powered by Gemini</p>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        New Conversation
+      </button>
+
+      <div class="history-section">
+        <span class="history-label">Recent</span>
+        <ul class="history-list" id="historyList"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <span>Gemini 1.5 Flash</span>
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-area">
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">Æ</div>
+        <h1 class="empty-title">What's on your mind?</h1>
+        <p class="empty-sub">Ask anything. Aether listens, reasons, and responds.</p>
+        <div class="suggestions">
+          <button class="suggestion-chip" data-text="Explain quantum entanglement in simple terms">Quantum entanglement, simplified</button>
+          <button class="suggestion-chip" data-text="Write a haiku about the city at night">Haiku: city at night</button>
+          <button class="suggestion-chip" data-text="What are the top 5 programming languages in 2025?">Top languages of 2025</button>
+          <button class="suggestion-chip" data-text="Give me a 7-day minimalist morning routine">Minimalist morning routine</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages" id="messages"></div>
+
+      <!-- Input area -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="messageInput"
+            class="message-input"
+            placeholder="Send a message…"
+            rows="1"
+            maxlength="4000"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" disabled>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M14 8L2 2l2.5 6L2 14l12-6z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+        <p class="disclaimer">Aether can make mistakes. Verify important information.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
